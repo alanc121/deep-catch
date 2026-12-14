@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deep catch</title>
-<meta name="claude:search" content="Deep catch is a word game for a group of friends. A dive is a set of rounds, each with a prompt like name a fruit; you give one answer per round and score more the rarer it is, from 10 for the obvious answer to 150 for the deepest cut. Friends write dives for each other, see what the crew chose and compare totals. Dark retro terminal look with a pixel font, a dive log chart and glowing cyan and pink accents.">
+<title>Litho catch</title>
+<meta name="claude:search" content="Litho catch is a word game for a group of friends. A dive is a set of rounds, each with a prompt like name a fruit; you give one answer per round and score more the rarer it is, from 10 for the obvious answer to 150 for the deepest cut. Friends write dives for each other, see what the crew chose and compare totals. Dark retro terminal look with a pixel font, a dive log chart and glowing cyan and pink accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -15,6 +15,7 @@ body{background:repeating-linear-gradient(180deg,transparent 0 126px,rgba(0,0,0,
 .col{background:rgba(38,21,13,.86);box-shadow:0 0 0 1px #5a3a26,0 30px 80px rgba(0,0,0,.45)}
 @media(min-width:700px){.col{margin-block:28px;border-radius:18px}}
 .logo{text-shadow:-2px 0 #ff4d6d,2px 0 #2fd07a !important}
+.hero{display:block;width:100%;height:clamp(220px,42vw,340px);object-fit:cover;object-position:50% 52%;border-radius:14px;margin-bottom:22px;box-shadow:0 0 0 2px #5a3a26}
 .logo::after{content:"";display:inline-block;vertical-align:middle;width:92px;height:18px;margin-left:12px;background:radial-gradient(circle at 6px 6px,#ff4d6d 4px,transparent 5px),radial-gradient(circle at 22px 13px,#2fd07a 4px,transparent 5px),radial-gradient(circle at 38px 5px,#ffd23f 4px,transparent 5px),radial-gradient(circle at 54px 12px,#b06cff 4px,transparent 5px),radial-gradient(circle at 70px 6px,#ff8a2a 4px,transparent 5px),radial-gradient(circle at 86px 13px,#2fd07a 4px,transparent 5px)}
 .col{max-width:620px;margin:0 auto;padding:28px max(16px,4vw) 60px}
 .lbl{font-family:var(--hd);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--cy);display:flex;align-items:center;gap:12px;margin:40px 0 14px}
@@ -87,7 +88,8 @@ label{display:block;font-family:var(--hd);font-size:11px;letter-spacing:.15em;te
 </head>
 <body>
 <div class="col">
-  <div class="top"><h1 class="logo">DEEP CATCH</h1><span class="status" id="status"></span></div>
+  <img class="hero" src="dog.jpg" alt="A golden retriever lying on a wooden floor with coloured gem stickers on its forehead">
+  <div class="top"><h1 class="logo">LITHO CATCH</h1><span class="status" id="status"></span></div>
 
   <div class="big"><b id="score">0</b><span id="bandname">Plankton</span></div>
   <select id="pick" aria-label="Choose a dive"></select>
@@ -403,7 +405,7 @@ const resultLink=()=>diveLink()+'&vs='+enc({n:nick||'A friend',s:total(state()),
 $('shareRes').addEventListener('click',()=>{const s=state();
   if(!isDone(s)){$('shareMsg').textContent='Finish the dive first.';return}
   if(!nick){$('shareMsg').textContent='Add your diver name above first, so they know who to beat.';$('nick').focus();return}
-  copy(`Deep catch · ${cur.title}\nI scored ${total(s)} (${BANDS[band(total(s))][2]}). Beat me:\n${resultLink()}`,$('shareMsg'),'Challenge copied. Paste it to your friends.')});
+  copy(`Litho catch · ${cur.title}\nI scored ${total(s)} (${BANDS[band(total(s))][2]}). Beat me:\n${resultLink()}`,$('shareMsg'),'Challenge copied. Paste it to your friends.')});
 $('shareDive').addEventListener('click',()=>copy(diveLink(),$('shareMsg'),'Link copied.'));
 
 

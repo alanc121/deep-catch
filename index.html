@@ -115,7 +115,9 @@ label{display:block;font-family:var(--hd);font-size:11px;letter-spacing:.15em;te
   <div class="bear" id="bear"></div>
 
   <div class="lbl">Crew results</div>
-  <div class="f" style="margin-bottom:14px"><label for="nick">Your diver name (shown to friends)</label><input id="nick" maxlength="30" placeholder="e.g. Sam"></div>
+  <div class="f" style="margin-bottom:14px"><label for="nick">Your diver name</label><input id="nick" maxlength="30" placeholder="e.g. Sam"></div>
+  <div class="acts"><button class="pk" id="shareRes">Copy my result</button><button class="q" id="shareDive">Copy link to this dive</button></div>
+  <div class="msg" id="shareMsg" role="status"></div>
   <svg id="curve" aria-hidden="true"></svg>
   <div class="better" id="better"></div>
   <div id="scores"><div class="empty">Connecting to the crew board…</div></div>
@@ -130,13 +132,12 @@ label{display:block;font-family:var(--hd);font-size:11px;letter-spacing:.15em;te
     <div id="mRounds"></div>
     <div class="acts"><button type="button" class="q" id="mAdd">Add round</button></div>
     <p class="hint">For each round, list answers one per line with how common they are: 1 = everyone says it (10 pts), 2 = 30, 3 = rare (60), 4 = 100, 5 = almost nobody (150). Use | for other spellings. No number means 3.</p>
-    <div class="acts"><button class="pk" id="mSave">Publish dive</button><span id="saveMsg" class="msg" role="status"></span></div>
+    <div class="acts"><button class="pk" id="mSave">Create dive link</button><span id="saveMsg" class="msg" role="status"></span></div>
   </form>
 
-  <div class="foot">Dives and results are shared with everyone who has this link, under the diver name you pick.</div>
+  <div class="foot">Made a dive? Its whole puzzle lives in the link, so anyone you send it to can play. Nothing is stored on a server.</div>
 </div>
-<script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+
 <script>
 {
 const TIERS=[['Common','#9fb3d1'],['Schooler','#6fd6ee'],['Rare','#7fa7ff'],['Deep','#c98bff'],['Trench','#ff9ad0']];
@@ -251,7 +252,7 @@ $('pick').addEventListener('change',()=>choose($('pick').value));
 function choose(id){
   cur=puzzles().find(p=>p.id===id)||BUILT[0];drawn=state().picks.length;pending=null;$('force').hidden=true;
   try{localStorage.setItem('deepcatch-cur',cur.id)}catch(e){}
-  if(location.hash.slice(1)!==cur.id)history.replaceState(null,'','#'+cur.id);
+  const hv=store.hashFor?store.hashFor(cur):cur.id;if(location.hash.slice(1)!==hv)history.replaceState(null,'','#'+hv);
   $('pick').value=cur.id;$('msg').textContent='';render();
 }
 function fillPick(){$('pick').innerHTML=puzzles().map(p=>`<option value="${esc(p.id)}">${esc(p.title)} (${p.rounds.length} rounds)</option>`).join('');if(cur)$('pick').value=cur.id}
@@ -313,7 +314,7 @@ for(let i=0;i<3;i++)addRoundBlock();
 $('mAdd').addEventListener('click',addRoundBlock);
 $('mk').addEventListener('submit',async e=>{
   e.preventDefault();const msg=$('saveMsg');
-  if(!store.on||!me){msg.textContent='Not connected to the crew board yet.';return}
+  if(!store.local&&(!store.on||!me)){msg.textContent='Not connected to the crew board yet.';return}
   const title=$('mTitle').value.trim().slice(0,60);
   const rounds=[];
   for(let i=1;i<=mCount;i++){const p=$('mP'+i).value.trim().slice(0,100);if(!p)continue;
@@ -322,7 +323,7 @@ $('mk').addEventListener('submit',async e=>{
   if(!title||!rounds.length){msg.textContent='Add a name and at least one round with answers.';return}
   const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   $('mSave').disabled=true;msg.textContent='Publishing…';
-  try{await store.addPuzzle(id,{title,rounds});msg.textContent='Published. Your crew can dive it now.';$('mk').reset();pendingPick=id}
+  try{const r=await store.addPuzzle(id,{title,rounds});msg.textContent=r||'Published. Your crew can dive it now.';$('mk').reset();if(!r)pendingPick=id}
   catch(x){msg.textContent=x&&x.message?'Could not save: '+x.message:'Could not save. Try again.'}
   $('mSave').disabled=false;
 });
@@ -340,38 +341,43 @@ function gotPuzzles(list){
 function gotCrew(list){crew=list;renderScores()}
 function boardMsg(t){$('scores').innerHTML='<div class="empty">'+esc(t)+'</div>'}
 
-let sb=null,nick='';try{nick=localStorage.getItem('deepcatch-nick')||''}catch(e){}
+const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+const strHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
+let mine={},nick='';
+try{mine=JSON.parse(localStorage.getItem('deepcatch-dives')||'{}');nick=localStorage.getItem('deepcatch-nick')||''}catch(e){}
+const keep=()=>{try{localStorage.setItem('deepcatch-dives',JSON.stringify(mine))}catch(e){}};
 $('nick').value=nick;
-const store={on:false,
-  async init(){
-    const cfg=window.DEEPCATCH||{};
-    if(!window.supabase||!cfg.url||!cfg.key||cfg.url.includes('YOUR-')){boardMsg('Crew board not connected yet. The starter dive works; shared dives need the Supabase details in config.js.');return}
-    sb=window.supabase.createClient(cfg.url,cfg.key);
-    let {data:{session}}=await sb.auth.getSession();
-    if(!session){const r=await sb.auth.signInAnonymously();if(r.error){boardMsg('Couldn’t join the crew board: '+r.error.message);return}session=r.data.session}
-    me=session.user.id;this.on=true;
-    await this.load();
-    setInterval(()=>{if(!document.hidden)this.load()},20000);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.load()});
-  },
-  async load(){
-    const [a,b]=await Promise.all([sb.from('puzzles').select('*').order('created_at'),sb.from('scores').select('user_id,puzzle_id,name,pts,picks')]);
-    if(!a.error)gotPuzzles(a.data.map(v=>({id:v.id,title:v.title,rounds:v.rounds,by:v.by_id,byName:v.by_name,t:Date.parse(v.created_at)})));
-    if(b.error)boardMsg('Can’t reach the crew board right now.');
-    else gotCrew(b.data.map(x=>({id:x.user_id,pid:x.puzzle_id,name:x.name,pts:x.pts,picks:x.picks})));
-  },
-  async saveScore(pid,rec){const {error}=await sb.from('scores').upsert({user_id:me,puzzle_id:pid,name:nick.slice(0,30),pts:rec.pts,picks:rec.picks,updated_at:new Date().toISOString()});if(!error)this.load()},
-  async addPuzzle(id,p){const {error}=await sb.from('puzzles').insert({id,title:p.title,rounds:p.rounds,by_id:me,by_name:nick.slice(0,30)});if(error)throw error;this.load()},
-  async delPuzzle(id){const {error}=await sb.from('puzzles').delete().eq('id',id);if(error)throw error;this.load()}
+$('nick').addEventListener('change',()=>{nick=$('nick').value.trim().slice(0,30);try{localStorage.setItem('deepcatch-nick',nick)}catch(e){}});
+const copy=async(txt,el,ok)=>{try{await navigator.clipboard.writeText(txt);el.textContent=ok}catch(e){el.textContent='Copy failed. Copy the address bar instead.'}};
+const store={on:false,local:true,
+  init(){me='local';boardMsg('There’s no shared scoreboard here: copy your result and paste it in the group chat.');gotPuzzles(Object.values(mine))},
+  hashFor(p){return p.builtin?p.id:'dive='+enc({t:p.title,b:p.byName||'',r:p.rounds.map(r=>({p:r.prompt,a:r.answers.map(a=>a.w.replace(/[;=]/g,'')+'='+a.r).join(';')}))})},
+  fromHash(h){
+    if(!h||!h.startsWith('dive='))return null;
+    try{const o=dec(h.slice(5)),id='d'+strHash(h);
+      const p={id,title:String(o.t||'Shared dive').slice(0,60),byName:String(o.b||'').slice(0,30),by:'',t:Date.now(),
+        rounds:(Array.isArray(o.r)?o.r:[]).slice(0,10).map(r=>({prompt:String(r.p||'').slice(0,100),answers:String(r.a||'').split(';').filter(Boolean).slice(0,300).map(x=>{const i=x.lastIndexOf('=');return{w:i>0?x.slice(0,i):x,r:+x.slice(i+1)||3}})}))};
+      if(!p.rounds.length)return null;
+      if(!mine[id]){mine[id]=p;keep()}
+      shared=Object.values(mine).map(clean).filter(p=>p.rounds.length);if(cur)fillPick();
+      return id}catch(e){return null}},
+  addPuzzle(id,p){p.id=id;p.byName=nick;p.by='local';p.t=Date.now();mine[id]=p;keep();gotPuzzles(Object.values(mine));choose(id);
+    copy(location.href,$('saveMsg'),'');return 'Saved. The link to it is copied: send it to your friends.'},
+  delPuzzle(id){delete mine[id];keep();gotPuzzles(Object.values(mine))}
 };
-$('nick').addEventListener('change',async()=>{nick=$('nick').value.trim().slice(0,30);try{localStorage.setItem('deepcatch-nick',nick)}catch(e){}
-  if(store.on){await sb.from('scores').update({name:nick}).eq('user_id',me);store.load()}});
+$('shareRes').addEventListener('click',()=>{const s=state();
+  const txt=`Deep catch · ${cur.title}\n${total(s)} · ${BANDS[band(total(s))][2]}${nick?' · '+nick:''}\n${s.picks.map(p=>PTS[p?p.r:0]).join(' ')}\n${location.href}`;
+  if(!isDone(s)){$('shareMsg').textContent='Finish the dive first.';return}
+  copy(txt,$('shareMsg'),'Result copied. Paste it in the group chat.')});
+$('shareDive').addEventListener('click',()=>copy(location.href,$('shareMsg'),'Link copied.'));
 
 
 let want=location.hash.slice(1);
 if(!want){try{want=localStorage.getItem('deepcatch-cur')}catch(e){}}
+if(store.fromHash){const id=store.fromHash(want);if(id)want=id}
 fillPick();choose(want||BUILT[0].id);
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur.id)choose(h)});
+window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(store.fromHash){const id=store.fromHash(h);if(id)h=id}if(h&&h!==cur.id)choose(h)});
 store.init();
 }
 </script>

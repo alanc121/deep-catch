@@ -4,4 +4,4 @@ A word game for friends. A dive is a set of rounds, each with a prompt like "Nam
 
 Play: https://alanc121.github.io/deep-catch/
 
-**Playing with friends:** make a dive (or use the starter dive), copy its link and send it. Everyone gets the same questions. Each player taps "Copy my result" and pastes it in the group chat to compare. The whole puzzle lives in the link, so there's no server or sign-up.
+**Playing against friends:** play a dive, type your diver name, tap "Copy challenge link" and send it. Your friend gets the same questions, sees your score to beat, and gets a head-to-head result at the end. When they send their challenge link back, opening it adds their score to your crew board. "Create dive link" makes a new game with your own questions. Everything lives in the links, so there's no server or sign-up.

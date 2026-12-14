@@ -1,11 +1,7 @@
 # Deep catch
 
-A dive-for-the-rarest-answer word game for friends. Guess answers to a prompt; each one sinks to a depth by how rare it is. Find the hidden catch at the bottom in 8 guesses. Friends can write puzzles for each other and compare scores.
+A word game for friends. A dive is a set of rounds, each with a prompt like "Name a fruit". Give one answer per round: the rarer it is, the more points (10, 30, 60, 100, 150). Your total puts you in a band, from Plankton (0–150) to Trench dweller (450+).
 
-## Setup
+Play: https://alanc121.github.io/deep-catch/
 
-1. Create a free project at https://supabase.com.
-2. In **SQL Editor**, run `supabase/schema.sql`.
-3. In **Authentication → Sign In / Providers**, turn on **Allow anonymous sign-ins**.
-4. In **Project Settings → API**, copy the Project URL and the `anon` (publishable) key into `config.js`.
-5. Turn on GitHub Pages for this repo (Settings → Pages → deploy from `main`, root).
+**Playing with friends:** make a dive (or use the starter dive), copy its link and send it. Everyone gets the same questions. Each player taps "Copy my result" and pastes it in the group chat to compare. The whole puzzle lives in the link, so there's no server or sign-up.

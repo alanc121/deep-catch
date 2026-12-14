@@ -87,6 +87,7 @@ label{display:block;font-family:var(--hd);font-size:11px;letter-spacing:.15em;te
 
   <div class="big"><b id="score">0</b><span id="bandname">Plankton</span></div>
   <select id="pick" aria-label="Choose a dive"></select>
+  <div class="msg" id="vs" role="status"></div>
 
   <div id="play">
     <div class="rnd" id="rnd">Round 1</div>
@@ -116,7 +117,7 @@ label{display:block;font-family:var(--hd);font-size:11px;letter-spacing:.15em;te
 
   <div class="lbl">Crew results</div>
   <div class="f" style="margin-bottom:14px"><label for="nick">Your diver name</label><input id="nick" maxlength="30" placeholder="e.g. Sam"></div>
-  <div class="acts"><button class="pk" id="shareRes">Copy my result</button><button class="q" id="shareDive">Copy link to this dive</button></div>
+  <div class="acts"><button class="pk" id="shareRes">Copy challenge link</button><button class="q" id="shareDive">Copy link to this dive</button></div>
   <div class="msg" id="shareMsg" role="status"></div>
   <svg id="curve" aria-hidden="true"></svg>
   <div class="better" id="better"></div>
@@ -135,7 +136,7 @@ label{display:block;font-family:var(--hd);font-size:11px;letter-spacing:.15em;te
     <div class="acts"><button class="pk" id="mSave">Create dive link</button><span id="saveMsg" class="msg" role="status"></span></div>
   </form>
 
-  <div class="foot">Made a dive? Its whole puzzle lives in the link, so anyone you send it to can play. Nothing is stored on a server.</div>
+  <div class="foot">Finish a dive, copy your challenge link and send it: your friend plays the same questions and sees who won. Opening their challenge link adds their score here. Everything lives in the links, nothing on a server.</div>
 </div>
 
 <script>
@@ -154,6 +155,13 @@ R('Name a sport played with a ball',`football|soccer=1;basketball=1;tennis=1;bas
 R('Name a capital city in Europe',`paris=1;london=1;rome=1;berlin=1;madrid=1;amsterdam=2;lisbon=2;vienna=2;athens=2;dublin=2;brussels=2;prague=2;stockholm=2;moscow=2;oslo=3;copenhagen=3;warsaw=3;budapest=3;helsinki=3;kyiv|kiev=3;edinburgh=3;bern=4;reykjavik=4;bucharest=4;sofia=4;belgrade=4;zagreb=4;bratislava=4;ljubljana=4;tallinn=4;riga=4;vilnius=4;minsk=4;luxembourg=4;monaco=4;cardiff=4;belfast=4;vatican city=4;valletta=5;andorra la vella=5;vaduz=5;san marino=5;tirana=5;skopje=5;podgorica=5;sarajevo=5;chisinau=5;nicosia=5`),
 R('Name a musical instrument with strings',`guitar=1;violin=1;piano=1;bass|bass guitar=2;cello=2;harp=2;ukulele=2;banjo=2;viola=3;double bass|upright bass=3;mandolin=3;sitar=3;harpsichord=4;lute=4;lyre=4;zither=4;dulcimer=4;balalaika=4;bouzouki=4;koto=5;erhu=5;oud=5;shamisen=5;charango=5;kora=5;hurdy gurdy=5;pipa=5;guzheng=5;theorbo=5;autoharp=5;cuatro=5`),
 R('Name something you find at the beach',`sand=1;shell|shells|seashell|seashells=1;waves=1;water=1;sun=1;towel=1;umbrella=2;sunscreen|sunblock=2;crab=2;seagull|gull=2;surfboard=2;sandcastle=2;rocks=2;bucket=3;spade|shovel=3;lifeguard=3;seaweed=3;driftwood=3;starfish=3;jellyfish=3;pier=3;flip flops|flipflops=3;ice cream=3;volleyball net=4;sea glass=4;hermit crab=4;lighthouse=4;tide pool|rock pool|rockpool=4;dune|sand dune=4;kite=4;sandpiper=5;sand dollar=5;horseshoe crab=5;breakwater|groyne=5;lugworm=5;cuttlebone=5;mermaids purse=5`)
+]},
+{id:'starter-2',title:'Starter dive 2',builtin:true,rounds:[
+R('Name a colour',`red=1;blue=1;green=1;yellow=1;purple=1;orange=1;pink=1;black=1;white=1;brown=2;grey|gray=2;gold=2;silver=2;turquoise=3;navy=3;maroon=3;beige=3;teal=3;violet=3;indigo=3;lavender=3;magenta=3;cyan=3;burgundy=4;crimson=4;scarlet=4;ochre=4;mauve=4;taupe=4;chartreuse=4;periwinkle=4;fuchsia=4;sepia=4;vermilion=5;cerulean=5;puce=5;viridian=5;gamboge=5;wenge=5`),
+R('Name a vegetable',`carrot=1;potato=1;broccoli=1;tomato=1;lettuce=1;onion=1;cucumber=1;corn=2;peas=2;spinach=2;cabbage=2;pepper|bell pepper=2;cauliflower=2;celery=2;mushroom=2;zucchini|courgette=3;asparagus=3;eggplant|aubergine=3;kale=3;beetroot|beet=3;sweet potato=3;radish=3;leek=3;brussels sprouts|brussels sprout=3;artichoke=4;parsnip=4;turnip=4;okra=4;fennel=4;bok choy|pak choi=4;swede|rutabaga=4;cassava|yuca=4;taro=4;daikon=4;kohlrabi=5;salsify=5;celeriac=5;jicama=5;romanesco=5;samphire=5`),
+R('Name a board game',`monopoly=1;chess=1;scrabble=1;checkers|draughts=1;cluedo|clue=2;risk=2;catan|settlers of catan=2;battleship=2;snakes and ladders|chutes and ladders=2;trivial pursuit=2;connect four|connect 4=2;guess who=2;the game of life|game of life|life=2;backgammon=3;sorry=3;operation=3;mouse trap=3;pictionary=3;go=3;ticket to ride=3;ludo|parcheesi=3;carcassonne=4;pandemic=4;mahjong=4;othello|reversi=4;stratego=4;scattergories=4;codenames=4;azul=4;mastermind=4;mancala=4;dominion=5;agricola=5;terraforming mars=5;wingspan=5;twilight imperium=5;gloomhaven=5;power grid=5;hnefatafl=5`),
+R('Name a bird',`eagle=1;pigeon=1;robin=1;parrot=1;owl=1;penguin=1;crow=1;duck=1;chicken=1;sparrow=2;flamingo=2;seagull|gull=2;swan=2;hawk=2;peacock=2;ostrich=2;blue jay=2;hummingbird=2;woodpecker=2;falcon=3;pelican=3;toucan=3;cardinal=3;heron=3;stork=3;vulture=3;goose=3;turkey=3;emu=3;magpie=3;starling=3;kingfisher=4;puffin=4;albatross=4;cormorant=4;kookaburra=4;wren=4;nightingale=4;cassowary=4;lyrebird=5;shoebill=5;hoatzin=5;kakapo=5;bowerbird=5;quetzal=5;potoo=5;frigatebird=5;oxpecker=5`),
+R('Name a country in Africa',`egypt=1;south africa=1;nigeria=1;kenya=1;morocco=2;ethiopia=2;ghana=2;algeria=3;tanzania=3;uganda=3;zimbabwe=3;somalia=3;sudan=3;libya=3;tunisia=3;senegal=3;rwanda=3;madagascar=3;congo|democratic republic of the congo|drc=3;cameroon=4;angola=4;mozambique=4;namibia=4;botswana=4;zambia=4;mali=4;ivory coast|cote divoire=4;niger=4;chad=4;malawi=4;sierra leone=4;liberia=4;mauritius=4;south sudan=4;gabon=5;eritrea=5;djibouti=5;burkina faso=5;benin=5;togo=5;lesotho=5;eswatini|swaziland=5;cape verde|cabo verde=5;comoros=5;seychelles=5;burundi=5;mauritania=5;guinea=5;gambia=5;equatorial guinea=5;sao tome and principe=5;central african republic=5;guinea bissau=5`)
 ]}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -227,6 +235,7 @@ function render(){
   const bi=band(tot);
   $('bear').innerHTML=BANDS.map(([lo,hi,nm,t],k)=>`<div class="${done&&k===bi?'on':''}"><svg width="24" height="${k===4?24:14}" viewBox="${k===4?'-12 -12 24 24':'-12 -7 24 14'}">${k===4?pearlG:k?fishG(TIERS[k][1]):krill(TIERS[0][1])}</svg><b>${hi>1e8?lo+'+':lo+'–'+hi}</b><span>${nm}. ${t}</span></div>`).join('');
   drawLog();renderScores();renderList();
+  if(store.after)store.after();
 }
 
 let pending=null;
@@ -329,7 +338,7 @@ $('mk').addEventListener('submit',async e=>{
 });
 let pendingPick=null;
 
-const clean=v=>({id:String(v.id),title:String(v.title||'Untitled dive'),rounds:(Array.isArray(v.rounds)?v.rounds:[]).filter(r=>r&&typeof r.prompt==='string').map(r=>({prompt:r.prompt,answers:(Array.isArray(r.answers)?r.answers:[]).filter(a=>a&&typeof a.w==='string').map(a=>({w:a.w,r:Math.min(5,Math.max(1,+a.r||3))}))})).filter(r=>r.answers.length),by:String(v.by||''),byName:String(v.byName||''),t:+v.t||0});
+const clean=v=>({id:String(v.id),title:String(v.title||'Untitled dive'),rounds:(Array.isArray(v.rounds)?v.rounds:[]).filter(r=>r&&typeof r.prompt==='string'&&r.prompt.trim()).map(r=>({prompt:r.prompt,answers:(Array.isArray(r.answers)?r.answers:[]).filter(a=>a&&typeof a.w==='string').map(a=>({w:a.w,r:Math.min(5,Math.max(1,+a.r||3))}))})).filter(r=>r.answers.length),by:String(v.by||''),byName:String(v.byName||''),t:+v.t||0});
 function gotPuzzles(list){
   shared=list.map(clean).filter(p=>p.rounds.length);fillPick();
   const h=location.hash.slice(1);
@@ -344,33 +353,54 @@ function boardMsg(t){$('scores').innerHTML='<div class="empty">'+esc(t)+'</div>'
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
 const strHash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h.toString(36)};
-let mine={},nick='';
-try{mine=JSON.parse(localStorage.getItem('deepcatch-dives')||'{}');nick=localStorage.getItem('deepcatch-nick')||''}catch(e){}
-const keep=()=>{try{localStorage.setItem('deepcatch-dives',JSON.stringify(mine))}catch(e){}};
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let mine=ld('deepcatch-dives',{}),crewL=ld('deepcatch-crew',{}),nick='';
+try{nick=localStorage.getItem('deepcatch-nick')||''}catch(e){}
+const crewList=()=>{const out=[];for(const pid in crewL)for(const id in crewL[pid]){const x=crewL[pid][id];out.push({id,pid,name:id==='local'?(nick||'you'):x.n,pts:x.pts,picks:x.picks})}return out};
 $('nick').value=nick;
-$('nick').addEventListener('change',()=>{nick=$('nick').value.trim().slice(0,30);try{localStorage.setItem('deepcatch-nick',nick)}catch(e){}});
-const copy=async(txt,el,ok)=>{try{await navigator.clipboard.writeText(txt);el.textContent=ok}catch(e){el.textContent='Copy failed. Copy the address bar instead.'}};
-const store={on:false,local:true,
-  init(){me='local';boardMsg('There’s no shared scoreboard here: copy your result and paste it in the group chat.');gotPuzzles(Object.values(mine))},
-  hashFor(p){return p.builtin?p.id:'dive='+enc({t:p.title,b:p.byName||'',r:p.rounds.map(r=>({p:r.prompt,a:r.answers.map(a=>a.w.replace(/[;=]/g,'')+'='+a.r).join(';')}))})},
+$('nick').addEventListener('change',()=>{nick=$('nick').value.trim().slice(0,30);try{localStorage.setItem('deepcatch-nick',nick)}catch(e){}upd()});
+const upd=()=>{gotCrew(crewList());if(cur)render()};
+const copy=async(txt,el,ok)=>{try{await navigator.clipboard.writeText(txt);el.textContent=ok}catch(e){el.textContent='Couldn’t copy. Copy this instead: '+txt}};
+const diveLink=()=>location.origin+location.pathname+'#'+store.hashFor(cur);
+const store={on:true,local:true,
+  init(){me='local';gotPuzzles(Object.values(mine));upd()},
+  hashFor(p){return p.builtin?p.id:'dive='+enc({t:p.title,b:p.byName||'',r:p.rounds.map(r=>({p:r.prompt,a:r.answers.map(a=>a.w.replace(/[;=&]/g,'')+'='+a.r).join(';')}))})},
   fromHash(h){
-    if(!h||!h.startsWith('dive='))return null;
-    try{const o=dec(h.slice(5)),id='d'+strHash(h);
-      const p={id,title:String(o.t||'Shared dive').slice(0,60),byName:String(o.b||'').slice(0,30),by:'',t:Date.now(),
-        rounds:(Array.isArray(o.r)?o.r:[]).slice(0,10).map(r=>({prompt:String(r.p||'').slice(0,100),answers:String(r.a||'').split(';').filter(Boolean).slice(0,300).map(x=>{const i=x.lastIndexOf('=');return{w:i>0?x.slice(0,i):x,r:+x.slice(i+1)||3}})}))};
-      if(!p.rounds.length)return null;
-      if(!mine[id]){mine[id]=p;keep()}
-      shared=Object.values(mine).map(clean).filter(p=>p.rounds.length);if(cur)fillPick();
-      return id}catch(e){return null}},
-  addPuzzle(id,p){p.id=id;p.byName=nick;p.by='local';p.t=Date.now();mine[id]=p;keep();gotPuzzles(Object.values(mine));choose(id);
-    copy(location.href,$('saveMsg'),'');return 'Saved. The link to it is copied: send it to your friends.'},
-  delPuzzle(id){delete mine[id];keep();gotPuzzles(Object.values(mine))}
+    if(!h)return null;
+    const [main,vs]=h.split('&vs=');let id=null;
+    if(main.startsWith('dive=')){
+      try{const o=dec(main.slice(5));id='d'+strHash(main);
+        const p={id,title:String(o.t||'Shared dive').slice(0,60),byName:String(o.b||'').slice(0,30),by:'',t:Date.now(),
+          rounds:(Array.isArray(o.r)?o.r:[]).slice(0,10).map(r=>({prompt:String(r.p||'').slice(0,100),answers:String(r.a||'').split(';').filter(Boolean).slice(0,300).map(x=>{const i=x.lastIndexOf('=');return{w:i>0?x.slice(0,i):x,r:+x.slice(i+1)||3}})}))};
+        if(!p.rounds.length)return null;
+        if(!mine[id]){mine[id]=p;sv('deepcatch-dives',mine)}
+        shared=Object.values(mine).map(clean).filter(p=>p.rounds.length);if(cur)fillPick();
+      }catch(e){return null}
+    } else if(BUILT.some(b=>b.id===main))id=main;
+    if(id&&vs){try{const o=dec(vs),n=String(o.n||'A friend').slice(0,30);
+      if(n!==nick||!nick){(crewL[id]||(crewL[id]={}))['r:'+n]={n,pts:Math.max(0,Math.min(1500,Math.round(+o.s||0))),picks:(Array.isArray(o.k)?o.k:[]).slice(0,10).map(x=>norm(x).slice(0,60))};sv('deepcatch-crew',crewL);if(cur)upd()}}catch(e){}}
+    return id},
+  saveScore(pid,rec){(crewL[pid]||(crewL[pid]={})).local={n:'',pts:rec.pts,picks:rec.picks};sv('deepcatch-crew',crewL);upd()},
+  addPuzzle(_,p){p.byName=nick;const id='d'+strHash(store.hashFor(p));p.id=id;p.by='local';p.t=Date.now();mine[id]=p;sv('deepcatch-dives',mine);gotPuzzles(Object.values(mine));choose(id);
+    copy(diveLink(),$('saveMsg'),'');return 'Saved, and the link is copied. Send it to your friends.'},
+  delPuzzle(id){delete mine[id];sv('deepcatch-dives',mine);gotPuzzles(Object.values(mine))},
+  after(){
+    const s=state(),rv=crewFor(cur.id).filter(x=>x.id!=='local').sort((a,b)=>b.pts-a.pts),el=$('vs');
+    if(!rv.length){el.textContent='';return}
+    const best=rv[0],nm=best.name||'A friend';
+    if(!isDone(s)){el.className='msg';el.textContent=`${nm} scored ${best.pts} on this dive. Your turn: beat it.`;return}
+    const me2=total(s);
+    el.className=me2>=best.pts?'msg':'msg bad';
+    el.textContent=me2>best.pts?`You ${me2} vs ${nm} ${best.pts}. You win!`:me2<best.pts?`You ${me2} vs ${nm} ${best.pts}. ${nm} wins this one.`:`You ${me2} vs ${nm} ${best.pts}. It's a tie.`;
+  }
 };
+const resultLink=()=>diveLink()+'&vs='+enc({n:nick||'A friend',s:total(state()),k:state().picks.map(p=>p?norm(p.w):'')});
 $('shareRes').addEventListener('click',()=>{const s=state();
-  const txt=`Deep catch · ${cur.title}\n${total(s)} · ${BANDS[band(total(s))][2]}${nick?' · '+nick:''}\n${s.picks.map(p=>PTS[p?p.r:0]).join(' ')}\n${location.href}`;
   if(!isDone(s)){$('shareMsg').textContent='Finish the dive first.';return}
-  copy(txt,$('shareMsg'),'Result copied. Paste it in the group chat.')});
-$('shareDive').addEventListener('click',()=>copy(location.href,$('shareMsg'),'Link copied.'));
+  if(!nick){$('shareMsg').textContent='Add your diver name above first, so they know who to beat.';$('nick').focus();return}
+  copy(`Deep catch · ${cur.title}\nI scored ${total(s)} (${BANDS[band(total(s))][2]}). Beat me:\n${resultLink()}`,$('shareMsg'),'Challenge copied. Paste it to your friends.')});
+$('shareDive').addEventListener('click',()=>copy(diveLink(),$('shareMsg'),'Link copied.'));
 
 
 let want=location.hash.slice(1);

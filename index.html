@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep catch</title>
+<meta name="claude:search" content="Deep catch is a word game for a group of friends. A dive is a set of rounds, each with a prompt like name a fruit; you give one answer per round and score more the rarer it is, from 10 for the obvious answer to 150 for the deepest cut. Friends write dives for each other, see what the crew chose and compare totals. Dark retro terminal look with a pixel font, a dive log chart and glowing cyan and pink accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060b16;--bg2:#0b1424;--ink:#e8f1ff;--dim:#7f93b3;--line:#1c2a42;--cy:#6fd6ee;--pk:#ff5a7a;--px:"VT323",ui-monospace,monospace;--hd:"Silkscreen","VT323",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(120% 80% at 50% 0%,#0e1a2e 0%,var(--bg) 60%,#03060c 100%) fixed;color:var(--ink);font:20px/1.35 var(--px);overflow-x:clip}
+.col{max-width:620px;margin:0 auto;padding:28px max(16px,4vw) 60px}
+.lbl{font-family:var(--hd);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--cy);display:flex;align-items:center;gap:12px;margin:40px 0 14px}
+.lbl::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.lbl small{color:var(--dim);font-size:11px;letter-spacing:.12em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--hd);font-weight:700;font-size:26px;letter-spacing:.04em;color:#f3f7ff;text-shadow:-2px 0 var(--pk),2px 0 var(--cy);margin:0}
+.status{font-family:var(--hd);font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+select,input,textarea,button{font:inherit;font-size:20px;color:var(--ink)}
+select{background:var(--bg2);border:1px solid var(--line);padding:6px 10px;min-height:44px;max-width:100%;border-radius:0}
+.big{display:flex;align-items:flex-end;gap:14px;margin:26px 0 4px;flex-wrap:wrap}
+.big b{font-family:var(--hd);font-weight:700;font-size:clamp(52px,12vw,76px);line-height:.9;color:#fff;text-shadow:3px 3px 0 #1c2a42}
+.big span{font-family:var(--hd);font-size:12px;color:var(--cy);letter-spacing:.1em;padding-bottom:6px;text-transform:uppercase}
+.rnd{font-family:var(--hd);font-size:12px;letter-spacing:.2em;color:var(--pk);text-transform:uppercase;margin-top:22px}
+.prompt{font-size:clamp(28px,6vw,38px);line-height:1.08;margin:6px 0 2px;color:#fff}
+.by{color:var(--dim);font-size:18px}
+.pips{display:flex;gap:6px;margin:16px 0}
+.pip{flex:1;max-width:40px;height:8px;background:var(--line)}
+.pip.done{background:var(--cy);box-shadow:0 0 6px rgba(111,214,238,.5)}
+.pip.now{background:var(--pk);box-shadow:0 0 6px rgba(255,90,122,.6)}
+form.g{display:flex;gap:0}
+form.g input{flex:1;background:var(--bg2);border:2px solid var(--cy);border-right:0;padding:10px 14px;min-height:52px;outline:none;border-radius:0}
+form.g input::placeholder{color:var(--dim)}
+button{font-family:var(--hd);font-size:14px;letter-spacing:.15em;text-transform:uppercase;background:var(--bg2);border:2px solid var(--cy);color:var(--ink);padding:10px 18px;min-height:52px;cursor:pointer;box-shadow:0 0 12px rgba(111,214,238,.35);border-radius:0}
+button:hover{background:#13233b}
+button.pk{border-color:var(--pk);box-shadow:0 0 12px rgba(255,90,122,.35)}
+button.q{box-shadow:none;border-color:var(--line);color:var(--dim);min-height:44px;font-size:12px}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--pk);outline-offset:3px}
+.msg{min-height:28px;margin:12px 0 0;color:var(--cy)}
+.msg.bad{color:var(--pk)}
+#log{width:100%;height:260px;display:block}
+#log text{font-family:var(--hd);font-size:9px;fill:var(--dim)}
+#log .nm{font-family:var(--px);font-size:15px;fill:var(--ink)}
+.bear div{display:grid;grid-template-columns:28px 76px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:var(--dim)}
+.bear div b{font-family:var(--hd);font-size:11px;color:var(--cy);font-weight:400}
+.bear div.on{color:var(--ink)}.bear div.on b{color:var(--pk)}
+.pts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pts span{font-family:var(--hd);font-size:11px;letter-spacing:.08em;padding:4px 8px;border:1px solid var(--line);color:var(--dim)}
+.catch{border-bottom:1px solid var(--line);padding:12px 0}
+.catch summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start}
+.catch summary::-webkit-details-marker{display:none}
+.catch .n{font-family:var(--hd);font-size:12px;color:var(--dim);padding-top:4px}
+.catch .p{color:var(--dim);font-size:17px}
+.catch .a{color:#fff;font-size:24px}
+.catch .c{color:var(--cy);font-size:16px}
+.catch .s{font-family:var(--hd);font-size:18px;color:var(--cy);padding-top:2px}
+.catch .s.z{color:var(--pk)}
+.catch .more{margin:8px 0 0 42px;color:var(--dim);font-size:17px}
+.catch .more b{color:var(--ink);font-weight:400}
+#curve{width:100%;height:150px;display:block}
+#curve text{font-family:var(--hd);font-size:9px;fill:var(--dim)}
+.better{font-family:var(--hd);font-size:12px;letter-spacing:.15em;color:var(--cy);text-transform:uppercase;margin:8px 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:center}
+.row .r{color:var(--cy)}
+.row.me .l{color:var(--pk)}
+.plist .row{cursor:pointer}
+.plist .row:hover .l{color:var(--cy)}
+.empty{color:var(--dim);padding:8px 0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+label{display:block;font-family:var(--hd);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);margin:16px 0 6px}
+.f input,.f textarea{width:100%;background:var(--bg2);border:1px solid var(--line);padding:10px 12px;border-radius:0}
+.rb{border-left:2px solid var(--line);padding-left:14px;margin-top:18px}
+.hint{color:var(--dim);font-size:17px;margin:6px 0 0}
+.foot{color:var(--dim);font-size:16px;margin-top:40px}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.dropin{animation:drop .6s ease-out}
+@media(prefers-reduced-motion:reduce){.dropin{animation:none}}
+</style>
+</head>
+<body>
+<div class="col">
+  <div class="top"><h1 class="logo">DEEP CATCH</h1><span class="status" id="status"></span></div>
+
+  <div class="big"><b id="score">0</b><span id="bandname">Plankton</span></div>
+  <select id="pick" aria-label="Choose a dive"></select>
+
+  <div id="play">
+    <div class="rnd" id="rnd">Round 1</div>
+    <div class="prompt" id="prompt">Loading…</div>
+    <div class="by" id="by"></div>
+    <div class="pips" id="pips" aria-hidden="true"></div>
+    <form class="g" id="gform" autocomplete="off">
+      <input id="gin" placeholder="your answer" aria-label="Your answer">
+      <button id="gbtn">Dive</button>
+    </form>
+    <div class="msg" id="msg" role="status"></div>
+    <div class="acts"><button class="q" id="skip">Skip round</button><button class="q" id="force" hidden>Log it anyway (0)</button></div>
+    <div class="pts"><span>Common 10</span><span>Schooler 30</span><span>Rare 60</span><span>Deep 100</span><span>Trench 150</span></div>
+  </div>
+  <div class="acts" id="doneacts" hidden><button class="q" id="again">Dive again</button></div>
+
+  <div class="lbl">Dive log <small>deeper = rarer</small></div>
+  <svg id="log" role="img" aria-label="Your answers by depth"></svg>
+
+  <div id="catchwrap" hidden>
+    <div class="lbl">The catch <small>tap a round for the deep answers</small></div>
+    <div id="catch"></div>
+  </div>
+
+  <div class="lbl">The bearing <small>your total</small></div>
+  <div class="bear" id="bear"></div>
+
+  <div class="lbl">Crew results</div>
+  <div class="f" style="margin-bottom:14px"><label for="nick">Your diver name (shown to friends)</label><input id="nick" maxlength="30" placeholder="e.g. Sam"></div>
+  <svg id="curve" aria-hidden="true"></svg>
+  <div class="better" id="better"></div>
+  <div id="scores"><div class="empty">Connecting to the crew board…</div></div>
+
+  <div class="lbl">All dives</div>
+  <div class="plist" id="plist"></div>
+
+  <div class="lbl">Make a dive for your crew</div>
+  <form id="mk" class="f" autocomplete="off">
+    <label for="mTitle">Dive name</label>
+    <input id="mTitle" maxlength="60" placeholder="Friday night dive" required>
+    <div id="mRounds"></div>
+    <div class="acts"><button type="button" class="q" id="mAdd">Add round</button></div>
+    <p class="hint">For each round, list answers one per line with how common they are: 1 = everyone says it (10 pts), 2 = 30, 3 = rare (60), 4 = 100, 5 = almost nobody (150). Use | for other spellings. No number means 3.</p>
+    <div class="acts"><button class="pk" id="mSave">Publish dive</button><span id="saveMsg" class="msg" role="status"></span></div>
+  </form>
+
+  <div class="foot">Dives and results are shared with everyone who has this link, under the diver name you pick.</div>
+</div>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const TIERS=[['Common','#9fb3d1'],['Schooler','#6fd6ee'],['Rare','#7fa7ff'],['Deep','#c98bff'],['Trench','#ff9ad0']];
+const PTS=[0,10,30,60,100,150];
+const BANDS=[[0,150,'Plankton','Still near the surface. Lots of ocean below.'],[151,250,'Schooler','Right in the middle of the pack.'],[251,350,'Rare','Past the thermocline. Nicely done.'],[351,449,'Deep cut','A properly deep dive.'],[450,1e9,'Trench dweller','Hardly anyone gets down here.']];
+const band=v=>BANDS.findIndex(b=>v>=b[0]&&v<=b[1]);
+const L=s=>s.trim().split(/\s*;\s*/).map(x=>{const m=x.split('=');return{w:m[0].trim(),r:+m[1]||3}});
+const R=(prompt,list)=>({prompt,answers:L(list)});
+const BUILT=[{id:'starter-1',title:'Starter dive',builtin:true,rounds:[
+R('Name a fruit',`apple=1;banana=1;orange=1;grape=1;strawberry=1;watermelon=1;mango=2;pineapple=2;peach=2;pear=2;cherry=2;kiwi|kiwifruit=2;lemon=2;lime=2;blueberry=2;raspberry=2;plum=3;apricot=3;papaya=3;coconut=3;fig=3;pomegranate=3;grapefruit=3;cantaloupe=3;nectarine=3;blackberry=3;cranberry=3;passion fruit|passionfruit=4;lychee|litchi=4;guava=4;dragon fruit|dragonfruit|pitaya=4;persimmon=4;kumquat=4;gooseberry=4;starfruit|carambola=4;jackfruit=4;durian=4;quince=5;rambutan=5;mangosteen=5;loquat=5;tamarind=5;medlar=5;ackee=5;salak|snake fruit=5;cherimoya=5;feijoa=5;jabuticaba=5`),
+R('Name a dog breed',`labrador|labrador retriever|lab=1;golden retriever=1;german shepherd=1;poodle=1;bulldog=1;beagle=1;chihuahua=1;husky|siberian husky=1;pug=1;dachshund=2;rottweiler=2;boxer=2;corgi=2;shih tzu=2;yorkshire terrier|yorkie=2;border collie=2;great dane=2;doberman=2;pomeranian=2;dalmatian=2;maltese=3;greyhound=3;cocker spaniel=3;schnauzer=3;shiba inu|shiba=3;akita=3;bernese mountain dog=3;saint bernard|st bernard=3;whippet=3;samoyed=3;newfoundland=3;mastiff=3;bloodhound=3;weimaraner=4;vizsla=4;shar pei=4;chow chow=4;papillon=4;afghan hound=4;borzoi=4;leonberger=4;basenji=4;saluki=5;puli=5;komondor=5;xoloitzcuintli|xolo=5;otterhound=5;lagotto romagnolo=5;bedlington terrier=5;keeshond=5`),
+R('Name a planet, moon or dwarf planet',`earth=1;mars=1;jupiter=1;saturn=1;venus=1;mercury=1;neptune=1;uranus=1;moon|the moon|luna=1;pluto=1;titan=2;europa=2;io=2;ganymede=2;callisto=3;phobos=3;deimos=3;enceladus=3;ceres=3;triton=3;charon=3;eris=3;makemake=4;haumea=4;sedna=4;mimas=4;iapetus=4;rhea=4;dione=4;tethys=4;oberon=4;titania=4;miranda=4;ariel=4;umbriel=5;hyperion=5;phoebe=5;proteus=5;nereid=5;amalthea=5;quaoar=5;orcus=5;gonggong=5;nix=5;hydra=5;kerberos=5;styx=5;pandora=5;janus=5`),
+R('Name a sport played with a ball',`football|soccer=1;basketball=1;tennis=1;baseball=1;volleyball=2;golf=2;rugby=2;cricket=2;american football=2;table tennis|ping pong=2;handball=3;water polo=3;bowling=3;squash=3;dodgeball=3;softball=3;lacrosse=3;pickleball=3;billiards|pool|snooker=3;polo=4;netball=4;croquet=4;bocce=4;petanque|boules=4;racquetball=4;kickball=4;futsal=4;padel=4;wiffle ball=4;hurling=5;sepak takraw=5;jai alai=5;pelota=5;korfball=5;tchoukball=5;bossaball=5;goalball=5;gaelic football=5`),
+R('Name a capital city in Europe',`paris=1;london=1;rome=1;berlin=1;madrid=1;amsterdam=2;lisbon=2;vienna=2;athens=2;dublin=2;brussels=2;prague=2;stockholm=2;moscow=2;oslo=3;copenhagen=3;warsaw=3;budapest=3;helsinki=3;kyiv|kiev=3;edinburgh=3;bern=4;reykjavik=4;bucharest=4;sofia=4;belgrade=4;zagreb=4;bratislava=4;ljubljana=4;tallinn=4;riga=4;vilnius=4;minsk=4;luxembourg=4;monaco=4;cardiff=4;belfast=4;vatican city=4;valletta=5;andorra la vella=5;vaduz=5;san marino=5;tirana=5;skopje=5;podgorica=5;sarajevo=5;chisinau=5;nicosia=5`),
+R('Name a musical instrument with strings',`guitar=1;violin=1;piano=1;bass|bass guitar=2;cello=2;harp=2;ukulele=2;banjo=2;viola=3;double bass|upright bass=3;mandolin=3;sitar=3;harpsichord=4;lute=4;lyre=4;zither=4;dulcimer=4;balalaika=4;bouzouki=4;koto=5;erhu=5;oud=5;shamisen=5;charango=5;kora=5;hurdy gurdy=5;pipa=5;guzheng=5;theorbo=5;autoharp=5;cuatro=5`),
+R('Name something you find at the beach',`sand=1;shell|shells|seashell|seashells=1;waves=1;water=1;sun=1;towel=1;umbrella=2;sunscreen|sunblock=2;crab=2;seagull|gull=2;surfboard=2;sandcastle=2;rocks=2;bucket=3;spade|shovel=3;lifeguard=3;seaweed=3;driftwood=3;starfish=3;jellyfish=3;pier=3;flip flops|flipflops=3;ice cream=3;volleyball net=4;sea glass=4;hermit crab=4;lighthouse=4;tide pool|rock pool|rockpool=4;dune|sand dune=4;kite=4;sandpiper=5;sand dollar=5;horseshoe crab=5;breakwater|groyne=5;lugworm=5;cuttlebone=5;mermaids purse=5`)
+]}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/^the\s+/,'').replace(/[^a-z0-9]/g,'');
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1),(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])?d[i-2][j-2]+1:9):j}return d[a.length][b.length]};
+const alts=w=>String(w).split('|').map(norm).filter(Boolean);
+const shown=w=>String(w).split('|')[0].trim();
+const cap=w=>w.replace(/\b\w/g,c=>c.toUpperCase());
+
+let shared=[],cur=null,me=null,crew=[],local={};
+try{local=JSON.parse(localStorage.getItem('deepcatch2')||'{}')}catch(e){}
+const puzzles=()=>[...BUILT,...shared];
+const state=()=>local[cur.id]||(local[cur.id]={picks:[]});
+const saveLocal=()=>{try{localStorage.setItem('deepcatch2',JSON.stringify(local))}catch(e){}};
+const total=s=>s.picks.reduce((t,p)=>t+PTS[p?p.r:0],0);
+const isDone=s=>s.picks.length>=cur.rounds.length;
+
+function match(round,raw){
+  const n=norm(raw);if(!n)return null;
+  for(const a of round.answers)if(alts(a.w).includes(n))return a;
+  if(n.length>4)for(const a of round.answers)if(alts(a.w).some(x=>x.length>4&&lev(x,n)<=1))return a;
+  return null;
+}
+
+const krill=c=>`<g fill="${c}"><rect x="-6" y="-2" width="9" height="4"/><rect x="3" y="-3" width="3" height="5"/><rect x="-9" y="-1" width="3" height="2"/><rect x="6" y="-5" width="1" height="3"/><rect x="-3" y="2" width="1" height="2"/><rect x="0" y="2" width="1" height="2"/></g>`;
+const fishG=c=>`<g fill="${c}"><rect x="-5" y="-3" width="9" height="6"/><rect x="-8" y="-2" width="3" height="4"/><rect x="4" y="-2" width="2" height="4"/><rect x="-11" y="-4" width="3" height="3"/><rect x="-11" y="1" width="3" height="3"/><rect x="1" y="-1" width="2" height="2" fill="#060b16"/></g>`;
+const pearlG=`<g><circle r="8" fill="#ffe6f0"/><circle r="12" fill="none" stroke="#ff5a7a" stroke-width="1.5" opacity=".7"/><rect x="-4" y="-5" width="3" height="3" fill="#fff"/></g>`;
+const xG=`<g stroke="#ff5a7a" stroke-width="2.5"><path d="M-5 -5 L5 5 M5 -5 L-5 5"/></g>`;
+const iconFor=r=>!r?xG:r===5?pearlG:r===1?krill(TIERS[0][1]):fishG(TIERS[r-1][1]);
+
+let drawn=0;
+function drawLog(){
+  const svg=$('log'),W=svg.clientWidth||560,H=260,t=18,b=H-24,l=34,r=W-8;
+  const s=state(),n=cur.rounds.length,step=(r-l)/n,y=p=>t+(b-t)*p/150;
+  let o='';
+  for(const p of [0,30,60,100,150])o+=`<line x1="${l}" x2="${r}" y1="${y(p)}" y2="${y(p)}" stroke="#1c2a42" stroke-dasharray="3 4"/><text x="0" y="${y(p)+3}">${p?'-'+p:'0m'}</text>`;
+  for(let i=0;i<n;i++)o+=`<text x="${l+step*(i+.5)-3}" y="${H-4}">${i+1}</text>`;
+  s.picks.forEach((p,i)=>{
+    const x=l+step*(i+.5),rr=p?p.r:0,pt=PTS[rr],yy=y(rr?pt:12),col=rr?TIERS[rr-1][1]:'#ff5a7a';
+    o+=`<g class="${i>=drawn?'dropin':''}"><line x1="${x}" x2="${x}" y1="${t}" y2="${yy}" stroke="${col}" stroke-opacity=".5"/><g transform="translate(${x} ${yy})" style="filter:drop-shadow(0 0 4px ${col})"><g transform="scale(1.7)">${iconFor(rr)}</g></g>`+
+      (step>46&&p?`<text class="nm" x="${x}" y="${Math.min(b-2,yy+26)}" text-anchor="middle">${esc(p.w.slice(0,Math.floor(step/8)))}</text>`:'')+`</g>`;
+  });
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;drawn=s.picks.length;
+}
+const ro=new ResizeObserver(()=>{if(cur){drawLog();drawCurve()}});ro.observe($('log'));
+
+function crewFor(pid){return crew.filter(x=>x.pid===pid)}
+function renderCatch(){
+  const s=state(),others=crewFor(cur.id).filter(x=>x.id!==me);
+  $('catch').innerHTML=cur.rounds.map((rd,i)=>{
+    const p=s.picks[i],key=p?norm(p.w):'';
+    const same=p?others.filter(o=>Array.isArray(o.picks)&&o.picks[i]===key).length:0;
+    const deep=rd.answers.filter(a=>a.r>=4).sort((a,b)=>b.r-a.r).slice(0,6).map(a=>cap(shown(a.w)));
+    return `<details class="catch"><summary><span class="n">${i+1}</span><span><div class="p">${esc(rd.prompt)}</div><div class="a">${p?esc(cap(p.w)):'—'}</div><div class="c">${p?(others.length?`${same} of ${others.length} crew chose this`:''):'skipped'}</div></span><span class="s${p&&p.r?'':' z'}">${PTS[p?p.r:0]}</span></summary><div class="more">Deep answers: <b>${deep.length?esc(deep.join(', ')):'none listed'}</b></div></details>`;
+  }).join('');
+}
+
+function render(){
+  if(!cur)return;
+  const s=state(),done=isDone(s),i=s.picks.length,n=cur.rounds.length,tot=total(s);
+  $('score').textContent=tot;
+  $('bandname').textContent=BANDS[band(tot)][2];
+  $('status').textContent=done?'Dive complete':`Round ${i+1}/${n}`;
+  $('by').textContent=cur.builtin?'starter dive':'dive by '+(cur.byName||'a friend');
+  $('play').hidden=done;$('doneacts').hidden=!done;$('catchwrap').hidden=!done;
+  if(!done){
+    $('rnd').textContent=`Round ${i+1} of ${n} · ${cur.title}`;
+    $('prompt').textContent=cur.rounds[i].prompt;
+    $('pips').innerHTML=cur.rounds.map((_,k)=>`<span class="pip${k<i?' done':k===i?' now':''}"></span>`).join('');
+  } else {$('msg').textContent='';renderCatch()}
+  const bi=band(tot);
+  $('bear').innerHTML=BANDS.map(([lo,hi,nm,t],k)=>`<div class="${done&&k===bi?'on':''}"><svg width="24" height="${k===4?24:14}" viewBox="${k===4?'-12 -12 24 24':'-12 -7 24 14'}">${k===4?pearlG:k?fishG(TIERS[k][1]):krill(TIERS[0][1])}</svg><b>${hi>1e8?lo+'+':lo+'–'+hi}</b><span>${nm}. ${t}</span></div>`).join('');
+  drawLog();renderScores();renderList();
+}
+
+let pending=null;
+function log(p){
+  const s=state();s.picks.push(p);pending=null;$('force').hidden=true;
+  $('msg').className=p&&p.r?'msg':'msg bad';
+  $('msg').textContent=p?(p.r?`+${PTS[p.r]}. ${TIERS[p.r-1][0]}.`:`${cap(p.w)} logged for 0.`):'Skipped.';
+  saveLocal();render();if(isDone(s))saveResult();
+}
+function guess(raw){
+  const s=state();if(isDone(s))return;
+  const m=match(cur.rounds[s.picks.length],raw);
+  if(m){log({w:shown(m.w),r:m.r});return}
+  pending=raw;$('force').hidden=false;
+  $('msg').className='msg bad';$('msg').textContent=`"${raw}" isn't on this round's chart. Try another, or log it anyway for 0.`;
+}
+$('gform').addEventListener('submit',e=>{e.preventDefault();const v=$('gin').value.trim();if(v){guess(v);$('gin').value='';$('gin').focus()}});
+$('skip').addEventListener('click',()=>log(null));
+$('force').addEventListener('click',()=>{if(pending)log({w:pending.slice(0,40),r:0})});
+$('again').addEventListener('click',()=>{local[cur.id]={picks:[]};drawn=0;saveLocal();render()});
+$('pick').addEventListener('change',()=>choose($('pick').value));
+
+function choose(id){
+  cur=puzzles().find(p=>p.id===id)||BUILT[0];drawn=state().picks.length;pending=null;$('force').hidden=true;
+  try{localStorage.setItem('deepcatch-cur',cur.id)}catch(e){}
+  if(location.hash.slice(1)!==cur.id)history.replaceState(null,'','#'+cur.id);
+  $('pick').value=cur.id;$('msg').textContent='';render();
+}
+function fillPick(){$('pick').innerHTML=puzzles().map(p=>`<option value="${esc(p.id)}">${esc(p.title)} (${p.rounds.length} rounds)</option>`).join('');if(cur)$('pick').value=cur.id}
+
+function renderList(){
+  $('plist').innerHTML=puzzles().map(p=>{const s=local[p.id];const st=!s||!s.picks.length?'new':s.picks.length>=p.rounds.length?'scored '+total(s):'diving…';
+    const mine=me&&p.by===me;
+    return `<div class="row" data-id="${esc(p.id)}" tabindex="0" role="button"><span class="l">${esc(p.title)}${p.builtin?'':' <span style="color:var(--dim)">· '+esc(p.byName||'a friend')+'</span>'}</span><span class="r">${esc(st)}${mine?` <button class="q" data-del="${esc(p.id)}">delete</button>`:''}</span></div>`}).join('');
+}
+$('plist').addEventListener('click',async e=>{
+  const d=e.target.closest('[data-del]');
+  if(d){e.stopPropagation();if(d.dataset.sure){try{await store.delPuzzle(d.dataset.del)}catch(x){d.textContent='failed'}}else{d.dataset.sure=1;d.textContent='sure?'}return}
+  const r=e.target.closest('.row');if(r){choose(r.dataset.id);window.scrollTo({top:0,behavior:'smooth'})}
+});
+$('plist').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('row'))choose(e.target.dataset.id)});
+
+let rows=[];
+function drawCurve(){
+  const svg=$('curve'),W=svg.clientWidth||560,H=150,s=state(),done=isDone(s);
+  const vals=rows.map(x=>+x.pts||0);
+  if(vals.length<2){svg.style.display='none';$('better').textContent='';return}
+  svg.style.display='block';
+  const mx=Math.max(...vals,done?total(s):0,300)*1.15,bw=mx/8,xs=v=>8+(W-16)*v/mx,pts=[];
+  for(let i=0;i<=60;i++){const v=mx*i/60;pts.push([xs(v),vals.reduce((t,u)=>t+Math.exp(-(((v-u)/bw)**2)/2),0)])}
+  const top=Math.max(...pts.map(p=>p[1])),yy=h=>H-22-(H-34)*h/top;
+  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+yy(p[1]).toFixed(1)).join(' ');
+  let o=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd6ee" stop-opacity=".35"/><stop offset="1" stop-color="#6fd6ee" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W-8} ${H-22} L8 ${H-22}Z" fill="url(#cg)"/><path d="${d}" fill="none" stroke="#6fd6ee" stroke-width="2"/><line x1="8" x2="${W-8}" y1="${H-22}" y2="${H-22}" stroke="#1c2a42"/>`;
+  for(let i=0;i<=5;i++){const v=Math.round(mx*i/5/10)*10;o+=`<text x="${xs(v)}" y="${H-6}" text-anchor="middle">${v}</text>`}
+  if(done){const v=total(s),x=xs(v);let h=0;for(const p of pts)if(Math.abs(p[0]-x)<(W/60))h=Math.max(h,p[1]);o+=`<line x1="${x}" x2="${x}" y1="${yy(h)}" y2="${H-22}" stroke="#ff5a7a" stroke-width="2"/><circle cx="${x}" cy="${yy(h)}" r="4" fill="#ff5a7a"/><text x="${x}" y="${H-6}" text-anchor="middle" style="fill:#ff5a7a">YOU</text>`;
+    const others=rows.filter(x=>x.id!==me),beat=others.filter(x=>(+x.pts||0)<v).length;
+    $('better').textContent=others.length?`Deeper than ${beat} of ${others.length} crew`:'';}
+  else $('better').textContent='Finish the dive to see where you land';
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
+}
+function renderScores(){
+  if(!store.on){drawCurve();return}
+  rows=crewFor(cur.id).slice().sort((a,b)=>(+b.pts||0)-(+a.pts||0));
+  drawCurve();
+  const el=$('scores');
+  if(!rows.length){el.innerHTML=`<div class="empty">No one has finished this dive yet.</div>`;return}
+  el.innerHTML=rows.map(x=>`<div class="row${x.id===me?' me':''}"><span class="l" data-u="${esc(x.id)}">${esc(x.name||(x.id===me?'you':'diver'))}</span><span class="r">${+x.pts||0} · ${esc(BANDS[band(+x.pts||0)][2])}</span></div>`).join('');
+  store.names&&store.names(rows.map(x=>x.id),el);
+  if(isDone(state()))renderCatch();
+}
+function saveResult(){
+  if(!store.on||!me)return;
+  const s=state();store.saveScore(cur.id,{pts:total(s),picks:s.picks.map(p=>p?norm(p.w):'')});
+}
+
+/* make a dive */
+let mCount=0;
+function addRoundBlock(){
+  if(mCount>=10)return;mCount++;
+  const d=document.createElement('div');d.className='rb';
+  d.innerHTML=`<label for="mP${mCount}">Round ${mCount} prompt</label><input id="mP${mCount}" maxlength="100" placeholder="${mCount===1?'Name a cheese':'Name a …'}"><label for="mA${mCount}">Answers</label><textarea id="mA${mCount}" rows="5" placeholder="${mCount===1?'cheddar = 1&#10;brie = 2&#10;halloumi = 3&#10;raclette = 4&#10;casu marzu = 5':'answer = 1'}"></textarea>`;
+  $('mRounds').appendChild(d);$('mAdd').disabled=mCount>=10;
+}
+for(let i=0;i<3;i++)addRoundBlock();
+$('mAdd').addEventListener('click',addRoundBlock);
+$('mk').addEventListener('submit',async e=>{
+  e.preventDefault();const msg=$('saveMsg');
+  if(!store.on||!me){msg.textContent='Not connected to the crew board yet.';return}
+  const title=$('mTitle').value.trim().slice(0,60);
+  const rounds=[];
+  for(let i=1;i<=mCount;i++){const p=$('mP'+i).value.trim().slice(0,100);if(!p)continue;
+    const answers=$('mA'+i).value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.split('=');let r=Math.round(+m[1]);if(!(r>=1&&r<=5))r=3;return{w:m[0].trim().slice(0,80),r}}).filter(a=>a.w).slice(0,300);
+    if(answers.length)rounds.push({prompt:p,answers})}
+  if(!title||!rounds.length){msg.textContent='Add a name and at least one round with answers.';return}
+  const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  $('mSave').disabled=true;msg.textContent='Publishing…';
+  try{await store.addPuzzle(id,{title,rounds});msg.textContent='Published. Your crew can dive it now.';$('mk').reset();pendingPick=id}
+  catch(x){msg.textContent=x&&x.message?'Could not save: '+x.message:'Could not save. Try again.'}
+  $('mSave').disabled=false;
+});
+let pendingPick=null;
+
+const clean=v=>({id:String(v.id),title:String(v.title||'Untitled dive'),rounds:(Array.isArray(v.rounds)?v.rounds:[]).filter(r=>r&&typeof r.prompt==='string').map(r=>({prompt:r.prompt,answers:(Array.isArray(r.answers)?r.answers:[]).filter(a=>a&&typeof a.w==='string').map(a=>({w:a.w,r:Math.min(5,Math.max(1,+a.r||3))}))})).filter(r=>r.answers.length),by:String(v.by||''),byName:String(v.byName||''),t:+v.t||0});
+function gotPuzzles(list){
+  shared=list.map(clean).filter(p=>p.rounds.length);fillPick();
+  const h=location.hash.slice(1);
+  if(pendingPick&&shared.some(p=>p.id===pendingPick)){choose(pendingPick);pendingPick=null;window.scrollTo({top:0,behavior:'smooth'})}
+  else if(h&&h!==cur.id&&shared.some(p=>p.id===h))choose(h);
+  else if(!puzzles().some(p=>p.id===cur.id))choose(BUILT[0].id);
+  else renderList();
+}
+function gotCrew(list){crew=list;renderScores()}
+function boardMsg(t){$('scores').innerHTML='<div class="empty">'+esc(t)+'</div>'}
+
+let sb=null,nick='';try{nick=localStorage.getItem('deepcatch-nick')||''}catch(e){}
+$('nick').value=nick;
+const store={on:false,
+  async init(){
+    const cfg=window.DEEPCATCH||{};
+    if(!window.supabase||!cfg.url||!cfg.key||cfg.url.includes('YOUR-')){boardMsg('Crew board not connected yet. The starter dive works; shared dives need the Supabase details in config.js.');return}
+    sb=window.supabase.createClient(cfg.url,cfg.key);
+    let {data:{session}}=await sb.auth.getSession();
+    if(!session){const r=await sb.auth.signInAnonymously();if(r.error){boardMsg('Couldn’t join the crew board: '+r.error.message);return}session=r.data.session}
+    me=session.user.id;this.on=true;
+    await this.load();
+    setInterval(()=>{if(!document.hidden)this.load()},20000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.load()});
+  },
+  async load(){
+    const [a,b]=await Promise.all([sb.from('puzzles').select('*').order('created_at'),sb.from('scores').select('user_id,puzzle_id,name,pts,picks')]);
+    if(!a.error)gotPuzzles(a.data.map(v=>({id:v.id,title:v.title,rounds:v.rounds,by:v.by_id,byName:v.by_name,t:Date.parse(v.created_at)})));
+    if(b.error)boardMsg('Can’t reach the crew board right now.');
+    else gotCrew(b.data.map(x=>({id:x.user_id,pid:x.puzzle_id,name:x.name,pts:x.pts,picks:x.picks})));
+  },
+  async saveScore(pid,rec){const {error}=await sb.from('scores').upsert({user_id:me,puzzle_id:pid,name:nick.slice(0,30),pts:rec.pts,picks:rec.picks,updated_at:new Date().toISOString()});if(!error)this.load()},
+  async addPuzzle(id,p){const {error}=await sb.from('puzzles').insert({id,title:p.title,rounds:p.rounds,by_id:me,by_name:nick.slice(0,30)});if(error)throw error;this.load()},
+  async delPuzzle(id){const {error}=await sb.from('puzzles').delete().eq('id',id);if(error)throw error;this.load()}
+};
+$('nick').addEventListener('change',async()=>{nick=$('nick').value.trim().slice(0,30);try{localStorage.setItem('deepcatch-nick',nick)}catch(e){}
+  if(store.on){await sb.from('scores').update({name:nick}).eq('user_id',me);store.load()}});
+
+
+let want=location.hash.slice(1);
+if(!want){try{want=localStorage.getItem('deepcatch-cur')}catch(e){}}
+fillPick();choose(want||BUILT[0].id);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur.id)choose(h)});
+store.init();
+}
+</script>
+</body>
+</html>

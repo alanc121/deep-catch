@@ -8,35 +8,39 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=VT323&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#060b16;--bg2:#0b1424;--ink:#e8f1ff;--dim:#7f93b3;--line:#1c2a42;--cy:#6fd6ee;--pk:#ff5a7a;--px:"VT323",ui-monospace,monospace;--hd:"Silkscreen","VT323",ui-monospace,monospace}
-*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--bg:#2a1810;--bg2:#3b2418;--ink:#fff1dc;--dim:#c9a27e;--line:#5a3a26;--cy:#f0c27a;--pk:#ff4d6d;--px:"VT323",ui-monospace,monospace;--hd:"Silkscreen","VT323",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html,body{margin:0;min-height:100%}
-body{background:radial-gradient(120% 80% at 50% 0%,#0e1a2e 0%,var(--bg) 60%,#03060c 100%) fixed;color:var(--ink);font:20px/1.35 var(--px);overflow-x:clip}
+body{background:repeating-linear-gradient(180deg,transparent 0 126px,rgba(0,0,0,.4) 126px 128px),repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.015) 3px 5px),linear-gradient(90deg,#5b3420,#6e3f26 22%,#5a321e 48%,#704229 74%,#5d3521) fixed,#4a2c1c;color:var(--ink);font:20px/1.35 var(--px);overflow-x:clip}
+.col{background:rgba(38,21,13,.86);box-shadow:0 0 0 1px #5a3a26,0 30px 80px rgba(0,0,0,.45)}
+@media(min-width:700px){.col{margin-block:28px;border-radius:18px}}
+.logo{text-shadow:-2px 0 #ff4d6d,2px 0 #2fd07a !important}
+.logo::after{content:"";display:inline-block;vertical-align:middle;width:92px;height:18px;margin-left:12px;background:radial-gradient(circle at 6px 6px,#ff4d6d 4px,transparent 5px),radial-gradient(circle at 22px 13px,#2fd07a 4px,transparent 5px),radial-gradient(circle at 38px 5px,#ffd23f 4px,transparent 5px),radial-gradient(circle at 54px 12px,#b06cff 4px,transparent 5px),radial-gradient(circle at 70px 6px,#ff8a2a 4px,transparent 5px),radial-gradient(circle at 86px 13px,#2fd07a 4px,transparent 5px)}
 .col{max-width:620px;margin:0 auto;padding:28px max(16px,4vw) 60px}
 .lbl{font-family:var(--hd);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--cy);display:flex;align-items:center;gap:12px;margin:40px 0 14px}
 .lbl::after{content:"";flex:1;border-top:1px dashed var(--line)}
 .lbl small{color:var(--dim);font-size:11px;letter-spacing:.12em}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-family:var(--hd);font-weight:700;font-size:26px;letter-spacing:.04em;color:#f3f7ff;text-shadow:-2px 0 var(--pk),2px 0 var(--cy);margin:0}
+.logo{font-family:var(--hd);font-weight:700;font-size:26px;letter-spacing:.04em;color:#fff6e6;text-shadow:-2px 0 var(--pk),2px 0 var(--cy);margin:0}
 .status{font-family:var(--hd);font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
 select,input,textarea,button{font:inherit;font-size:20px;color:var(--ink)}
 select{background:var(--bg2);border:1px solid var(--line);padding:6px 10px;min-height:44px;max-width:100%;border-radius:0}
 .big{display:flex;align-items:flex-end;gap:14px;margin:26px 0 4px;flex-wrap:wrap}
-.big b{font-family:var(--hd);font-weight:700;font-size:clamp(52px,12vw,76px);line-height:.9;color:#fff;text-shadow:3px 3px 0 #1c2a42}
+.big b{font-family:var(--hd);font-weight:700;font-size:clamp(52px,12vw,76px);line-height:.9;color:#fff;text-shadow:3px 3px 0 #5a3a26}
 .big span{font-family:var(--hd);font-size:12px;color:var(--cy);letter-spacing:.1em;padding-bottom:6px;text-transform:uppercase}
 .rnd{font-family:var(--hd);font-size:12px;letter-spacing:.2em;color:var(--pk);text-transform:uppercase;margin-top:22px}
 .prompt{font-size:clamp(28px,6vw,38px);line-height:1.08;margin:6px 0 2px;color:#fff}
 .by{color:var(--dim);font-size:18px}
 .pips{display:flex;gap:6px;margin:16px 0}
 .pip{flex:1;max-width:40px;height:8px;background:var(--line)}
-.pip.done{background:var(--cy);box-shadow:0 0 6px rgba(111,214,238,.5)}
-.pip.now{background:var(--pk);box-shadow:0 0 6px rgba(255,90,122,.6)}
+.pip.done{background:var(--cy);box-shadow:0 0 6px rgba(240,194,122,.5)}
+.pip.now{background:var(--pk);box-shadow:0 0 6px rgba(255,77,109,.6)}
 form.g{display:flex;gap:0}
 form.g input{flex:1;background:var(--bg2);border:2px solid var(--cy);border-right:0;padding:10px 14px;min-height:52px;outline:none;border-radius:0}
 form.g input::placeholder{color:var(--dim)}
-button{font-family:var(--hd);font-size:14px;letter-spacing:.15em;text-transform:uppercase;background:var(--bg2);border:2px solid var(--cy);color:var(--ink);padding:10px 18px;min-height:52px;cursor:pointer;box-shadow:0 0 12px rgba(111,214,238,.35);border-radius:0}
-button:hover{background:#13233b}
-button.pk{border-color:var(--pk);box-shadow:0 0 12px rgba(255,90,122,.35)}
+button{font-family:var(--hd);font-size:14px;letter-spacing:.15em;text-transform:uppercase;background:var(--bg2);border:2px solid var(--cy);color:var(--ink);padding:10px 18px;min-height:52px;cursor:pointer;box-shadow:0 0 12px rgba(240,194,122,.35);border-radius:0}
+button:hover{background:#4a2e1f}
+button.pk{border-color:var(--pk);box-shadow:0 0 12px rgba(255,77,109,.35)}
 button.q{box-shadow:none;border-color:var(--line);color:var(--dim);min-height:44px;font-size:12px}
 button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:2px solid var(--pk);outline-offset:3px}
@@ -141,31 +145,31 @@ label{display:block;font-family:var(--hd);font-size:11px;letter-spacing:.15em;te
 
 <script>
 {
-const TIERS=[['Common','#9fb3d1'],['Schooler','#6fd6ee'],['Rare','#7fa7ff'],['Deep','#c98bff'],['Trench','#ff9ad0']];
+const TIERS=[['Common','#f3e3c8'],['Schooler','#f0c27a'],['Rare','#2fd07a'],['Deep','#b06cff'],['Trench','#ffd23f']];
 const PTS=[0,10,30,60,100,150];
 const BANDS=[[0,150,'Plankton','Still near the surface. Lots of ocean below.'],[151,250,'Schooler','Right in the middle of the pack.'],[251,350,'Rare','Past the thermocline. Nicely done.'],[351,449,'Deep cut','A properly deep dive.'],[450,1e9,'Trench dweller','Hardly anyone gets down here.']];
 const band=v=>BANDS.findIndex(b=>v>=b[0]&&v<=b[1]);
 const L=s=>s.trim().split(/\s*;\s*/).map(x=>{const m=x.split('=');return{w:m[0].trim(),r:+m[1]||3}});
 const R=(prompt,list)=>({prompt,answers:L(list)});
 const BUILT=[{id:'starter-1',title:'Starter dive',builtin:true,rounds:[
-R('Name a fruit',`apple=1;banana=1;orange=1;grape=1;strawberry=1;watermelon=1;mango=2;pineapple=2;peach=2;pear=2;cherry=2;kiwi|kiwifruit=2;lemon=2;lime=2;blueberry=2;raspberry=2;plum=3;apricot=3;papaya=3;coconut=3;fig=3;pomegranate=3;grapefruit=3;cantaloupe=3;nectarine=3;blackberry=3;cranberry=3;passion fruit|passionfruit=4;lychee|litchi=4;guava=4;dragon fruit|dragonfruit|pitaya=4;persimmon=4;kumquat=4;gooseberry=4;starfruit|carambola=4;jackfruit=4;durian=4;quince=5;rambutan=5;mangosteen=5;loquat=5;tamarind=5;medlar=5;ackee=5;salak|snake fruit=5;cherimoya=5;feijoa=5;jabuticaba=5`),
-R('Name a dog breed',`labrador|labrador retriever|lab=1;golden retriever=1;german shepherd=1;poodle=1;bulldog=1;beagle=1;chihuahua=1;husky|siberian husky=1;pug=1;dachshund=2;rottweiler=2;boxer=2;corgi=2;shih tzu=2;yorkshire terrier|yorkie=2;border collie=2;great dane=2;doberman=2;pomeranian=2;dalmatian=2;maltese=3;greyhound=3;cocker spaniel=3;schnauzer=3;shiba inu|shiba=3;akita=3;bernese mountain dog=3;saint bernard|st bernard=3;whippet=3;samoyed=3;newfoundland=3;mastiff=3;bloodhound=3;weimaraner=4;vizsla=4;shar pei=4;chow chow=4;papillon=4;afghan hound=4;borzoi=4;leonberger=4;basenji=4;saluki=5;puli=5;komondor=5;xoloitzcuintli|xolo=5;otterhound=5;lagotto romagnolo=5;bedlington terrier=5;keeshond=5`),
+R('Name a fruit',`apple=1;banana|kesel=1;orange|dodam=1;grape|midi=1;strawberry=1;watermelon|komadu=1;mango|amba=2;pineapple|annasi=2;peach=2;pear=2;cherry=2;kiwi|kiwifruit=2;lemon=2;lime|dehi=2;blueberry=2;raspberry=2;plum=3;apricot=3;papaya|papol=3;coconut|pol=3;fig=3;pomegranate|delum=3;grapefruit=3;cantaloupe=3;nectarine=3;blackberry=3;cranberry=3;passion fruit|passionfruit|passion=4;lychee|litchi=4;guava|pera=4;dragon fruit|dragonfruit|pitaya=4;persimmon=4;kumquat=4;gooseberry=4;starfruit|carambola|kamaranga=4;jackfruit|kos|jak=4;durian|duriyan=4;quince=5;rambutan|rambuttan|rambotan=5;mangosteen|mangus=5;loquat=5;tamarind=5;medlar=5;ackee=5;salak|snake fruit=5;cherimoya=5;feijoa=5;jabuticaba=5;avocado|butter fruit|aligata pera=2;wood apple|woodapple|divul|vilam=5;soursop|katu anoda|anoda=4;breadfruit|del=4;ambarella|amberella=5;bilimbi|biling=5;bael|beli=5;king coconut|thambili=4;ceylon olive|veralu=5;amla|nelli|indian gooseberry=5;rose apple|jambu=4;longan|mora=4;lovi lovi|lovi=5;custard apple|sugar apple|seenu anoda=4;jamun|madan=5;uguressa=5;mandarin=3`),
+R('Name a dog breed',`labrador|labrador retriever|lab=1;golden retriever=1;german shepherd=1;poodle=1;bulldog=1;beagle=1;chihuahua=1;husky|siberian husky=1;pug=1;dachshund=2;rottweiler=2;boxer=2;corgi=2;shih tzu=2;yorkshire terrier|yorkie=2;border collie=2;great dane=2;doberman=2;pomeranian=2;dalmatian=2;maltese=3;greyhound=3;cocker spaniel=3;schnauzer=3;shiba inu|shiba=3;akita=3;bernese mountain dog=3;saint bernard|st bernard=3;whippet=3;samoyed=3;newfoundland=3;mastiff=3;bloodhound=3;weimaraner=4;vizsla=4;shar pei=4;chow chow=4;papillon=4;afghan hound=4;borzoi=4;leonberger=4;basenji=4;saluki=5;puli=5;komondor=5;xoloitzcuintli|xolo=5;otterhound=5;lagotto romagnolo=5;bedlington terrier=5;keeshond=5;sinhala hound=5`),
 R('Name a planet, moon or dwarf planet',`earth=1;mars=1;jupiter=1;saturn=1;venus=1;mercury=1;neptune=1;uranus=1;moon|the moon|luna=1;pluto=1;titan=2;europa=2;io=2;ganymede=2;callisto=3;phobos=3;deimos=3;enceladus=3;ceres=3;triton=3;charon=3;eris=3;makemake=4;haumea=4;sedna=4;mimas=4;iapetus=4;rhea=4;dione=4;tethys=4;oberon=4;titania=4;miranda=4;ariel=4;umbriel=5;hyperion=5;phoebe=5;proteus=5;nereid=5;amalthea=5;quaoar=5;orcus=5;gonggong=5;nix=5;hydra=5;kerberos=5;styx=5;pandora=5;janus=5`),
-R('Name a sport played with a ball',`football|soccer=1;basketball=1;tennis=1;baseball=1;volleyball=2;golf=2;rugby=2;cricket=2;american football=2;table tennis|ping pong=2;handball=3;water polo=3;bowling=3;squash=3;dodgeball=3;softball=3;lacrosse=3;pickleball=3;billiards|pool|snooker=3;polo=4;netball=4;croquet=4;bocce=4;petanque|boules=4;racquetball=4;kickball=4;futsal=4;padel=4;wiffle ball=4;hurling=5;sepak takraw=5;jai alai=5;pelota=5;korfball=5;tchoukball=5;bossaball=5;goalball=5;gaelic football=5`),
+R('Name a sport played with a ball',`football|soccer=1;basketball=1;tennis=1;baseball=1;volleyball=2;golf=2;rugby=2;cricket|kriket=2;american football=2;table tennis|ping pong=2;handball=3;water polo=3;bowling=3;squash=3;dodgeball=3;softball=3;lacrosse=3;pickleball=3;billiards|pool|snooker=3;polo=4;netball=4;croquet=4;bocce=4;petanque|boules=4;racquetball=4;kickball=4;futsal=4;padel=4;wiffle ball=4;hurling=5;sepak takraw=5;jai alai=5;pelota=5;korfball=5;tchoukball=5;bossaball=5;goalball=5;gaelic football=5;elle=5`),
 R('Name a capital city in Europe',`paris=1;london=1;rome=1;berlin=1;madrid=1;amsterdam=2;lisbon=2;vienna=2;athens=2;dublin=2;brussels=2;prague=2;stockholm=2;moscow=2;oslo=3;copenhagen=3;warsaw=3;budapest=3;helsinki=3;kyiv|kiev=3;edinburgh=3;bern=4;reykjavik=4;bucharest=4;sofia=4;belgrade=4;zagreb=4;bratislava=4;ljubljana=4;tallinn=4;riga=4;vilnius=4;minsk=4;luxembourg=4;monaco=4;cardiff=4;belfast=4;vatican city=4;valletta=5;andorra la vella=5;vaduz=5;san marino=5;tirana=5;skopje=5;podgorica=5;sarajevo=5;chisinau=5;nicosia=5`),
-R('Name a musical instrument with strings',`guitar=1;violin=1;piano=1;bass|bass guitar=2;cello=2;harp=2;ukulele=2;banjo=2;viola=3;double bass|upright bass=3;mandolin=3;sitar=3;harpsichord=4;lute=4;lyre=4;zither=4;dulcimer=4;balalaika=4;bouzouki=4;koto=5;erhu=5;oud=5;shamisen=5;charango=5;kora=5;hurdy gurdy=5;pipa=5;guzheng=5;theorbo=5;autoharp=5;cuatro=5`),
-R('Name something you find at the beach',`sand=1;shell|shells|seashell|seashells=1;waves=1;water=1;sun=1;towel=1;umbrella=2;sunscreen|sunblock=2;crab=2;seagull|gull=2;surfboard=2;sandcastle=2;rocks=2;bucket=3;spade|shovel=3;lifeguard=3;seaweed=3;driftwood=3;starfish=3;jellyfish=3;pier=3;flip flops|flipflops=3;ice cream=3;volleyball net=4;sea glass=4;hermit crab=4;lighthouse=4;tide pool|rock pool|rockpool=4;dune|sand dune=4;kite=4;sandpiper=5;sand dollar=5;horseshoe crab=5;breakwater|groyne=5;lugworm=5;cuttlebone=5;mermaids purse=5`)
+R('Name a musical instrument with strings',`guitar=1;violin|wayalin=1;piano=1;bass|bass guitar=2;cello=2;harp=2;ukulele=2;banjo=2;viola=3;double bass|upright bass=3;mandolin=3;sitar=3;harpsichord=4;lute=4;lyre=4;zither=4;dulcimer=4;balalaika=4;bouzouki=4;koto=5;erhu=5;oud=5;shamisen=5;charango=5;kora=5;hurdy gurdy=5;pipa=5;guzheng=5;theorbo=5;autoharp=5;cuatro=5;veena|vina=4;ravanahatha|ravanhatha|ravana hatha=5;tanpura|tambura=5;sarangi=5`),
+R('Name something you find at the beach',`sand=1;shell|shells|seashell|seashells=1;waves=1;water=1;sun=1;towel=1;umbrella=2;sunscreen|sunblock=2;crab=2;seagull|gull=2;surfboard=2;sandcastle=2;rocks=2;bucket=3;spade|shovel=3;lifeguard=3;seaweed=3;driftwood=3;starfish=3;jellyfish=3;pier=3;flip flops|flipflops=3;ice cream=3;volleyball net=4;sea glass=4;hermit crab=4;lighthouse=4;tide pool|rock pool|rockpool=4;dune|sand dune=4;kite=4;sandpiper=5;sand dollar=5;horseshoe crab=5;breakwater|groyne=5;lugworm=5;cuttlebone=5;mermaids purse=5;catamaran|oruwa=4;king coconut|thambili=4;coconut tree|palm tree|pol gaha=3;stilt fishermen|stilt fisherman=5;turtle|sea turtle|kesbewa=3;boat|fishing boat=2`)
 ]},
 {id:'starter-2',title:'Starter dive 2',builtin:true,rounds:[
 R('Name a colour',`red=1;blue=1;green=1;yellow=1;purple=1;orange=1;pink=1;black=1;white=1;brown=2;grey|gray=2;gold=2;silver=2;turquoise=3;navy=3;maroon=3;beige=3;teal=3;violet=3;indigo=3;lavender=3;magenta=3;cyan=3;burgundy=4;crimson=4;scarlet=4;ochre=4;mauve=4;taupe=4;chartreuse=4;periwinkle=4;fuchsia=4;sepia=4;vermilion=5;cerulean=5;puce=5;viridian=5;gamboge=5;wenge=5`),
-R('Name a vegetable',`carrot=1;potato=1;broccoli=1;tomato=1;lettuce=1;onion=1;cucumber=1;corn=2;peas=2;spinach=2;cabbage=2;pepper|bell pepper=2;cauliflower=2;celery=2;mushroom=2;zucchini|courgette=3;asparagus=3;eggplant|aubergine=3;kale=3;beetroot|beet=3;sweet potato=3;radish=3;leek=3;brussels sprouts|brussels sprout=3;artichoke=4;parsnip=4;turnip=4;okra=4;fennel=4;bok choy|pak choi=4;swede|rutabaga=4;cassava|yuca=4;taro=4;daikon=4;kohlrabi=5;salsify=5;celeriac=5;jicama=5;romanesco=5;samphire=5`),
-R('Name a board game',`monopoly=1;chess=1;scrabble=1;checkers|draughts=1;cluedo|clue=2;risk=2;catan|settlers of catan=2;battleship=2;snakes and ladders|chutes and ladders=2;trivial pursuit=2;connect four|connect 4=2;guess who=2;the game of life|game of life|life=2;backgammon=3;sorry=3;operation=3;mouse trap=3;pictionary=3;go=3;ticket to ride=3;ludo|parcheesi=3;carcassonne=4;pandemic=4;mahjong=4;othello|reversi=4;stratego=4;scattergories=4;codenames=4;azul=4;mastermind=4;mancala=4;dominion=5;agricola=5;terraforming mars=5;wingspan=5;twilight imperium=5;gloomhaven=5;power grid=5;hnefatafl=5`),
-R('Name a bird',`eagle=1;pigeon=1;robin=1;parrot=1;owl=1;penguin=1;crow=1;duck=1;chicken=1;sparrow=2;flamingo=2;seagull|gull=2;swan=2;hawk=2;peacock=2;ostrich=2;blue jay=2;hummingbird=2;woodpecker=2;falcon=3;pelican=3;toucan=3;cardinal=3;heron=3;stork=3;vulture=3;goose=3;turkey=3;emu=3;magpie=3;starling=3;kingfisher=4;puffin=4;albatross=4;cormorant=4;kookaburra=4;wren=4;nightingale=4;cassowary=4;lyrebird=5;shoebill=5;hoatzin=5;kakapo=5;bowerbird=5;quetzal=5;potoo=5;frigatebird=5;oxpecker=5`),
+R('Name a vegetable',`carrot=1;potato|ala=1;broccoli=1;tomato=1;lettuce=1;onion=1;cucumber=1;corn=2;peas=2;spinach=2;cabbage=2;pepper|bell pepper|capsicum|malu miris=2;cauliflower=2;celery=2;mushroom=2;zucchini|courgette=3;asparagus=3;eggplant|aubergine|brinjal|wambatu|vambatu=3;kale=3;beetroot|beet=3;sweet potato=3;radish=3;leek=3;brussels sprouts|brussels sprout=3;artichoke=4;parsnip=4;turnip=4;okra|ladies fingers|lady fingers|bandakka=4;fennel=4;bok choy|pak choi=4;swede|rutabaga=4;cassava|yuca|manioc|manyokka|maniyokka=4;taro=4;daikon=4;kohlrabi=5;salsify=5;celeriac=5;jicama=5;romanesco=5;samphire=5;drumstick|moringa|murunga=4;bitter gourd|bitter melon|karavila=4;snake gourd|pathola=5;ash plantain|alu kesel=5;gotu kola|gotukola=5;mukunuwenna=5;young jackfruit|polos=5;long beans|yard long beans|ma karal=4;ridge gourd|wetakolu=5;winged bean|dambala=5;pumpkin|wattakka=2;green beans|beans|bonchi=2`),
+R('Name a board game',`monopoly=1;chess=1;scrabble=1;checkers|draughts=1;cluedo|clue=2;risk=2;catan|settlers of catan=2;battleship=2;snakes and ladders|chutes and ladders=2;trivial pursuit=2;connect four|connect 4=2;guess who=2;the game of life|game of life|life=2;backgammon=3;sorry=3;operation=3;mouse trap=3;pictionary=3;go=3;ticket to ride=3;ludo|parcheesi=3;carcassonne=4;pandemic=4;mahjong=4;othello|reversi=4;stratego=4;scattergories=4;codenames=4;azul=4;mastermind=4;mancala=4;dominion=5;agricola=5;terraforming mars=5;wingspan=5;twilight imperium=5;gloomhaven=5;power grid=5;hnefatafl=5;carrom=3;pancha keliya|panchi=5`),
+R('Name a bird',`eagle=1;pigeon=1;robin=1;parrot=1;owl|bakamuna=1;penguin=1;crow|kaputa=1;duck=1;chicken=1;sparrow=2;flamingo=2;seagull|gull=2;swan=2;hawk=2;peacock|peafowl|monara=2;ostrich=2;blue jay=2;hummingbird=2;woodpecker=2;falcon=3;pelican=3;toucan=3;cardinal=3;heron=3;stork=3;vulture=3;goose=3;turkey=3;emu=3;magpie=3;starling=3;kingfisher|pilihuduwa=4;puffin=4;albatross=4;cormorant=4;kookaburra=4;wren=4;nightingale=4;cassowary=4;lyrebird=5;shoebill=5;hoatzin=5;kakapo=5;bowerbird=5;quetzal=5;potoo=5;frigatebird=5;oxpecker=5;parakeet|girawa=3;myna|mynah|maina=3;koel|asian koel|koha=4;sri lanka junglefowl|junglefowl|wali kukula=5;bulbul|red vented bulbul|kondaya=4;sri lanka blue magpie|blue magpie=5;hornbill=4;drongo=4;sunbird=4;barbet=5;oriole|golden oriole=4;brahminy kite=4`),
 R('Name a country in Africa',`egypt=1;south africa=1;nigeria=1;kenya=1;morocco=2;ethiopia=2;ghana=2;algeria=3;tanzania=3;uganda=3;zimbabwe=3;somalia=3;sudan=3;libya=3;tunisia=3;senegal=3;rwanda=3;madagascar=3;congo|democratic republic of the congo|drc=3;cameroon=4;angola=4;mozambique=4;namibia=4;botswana=4;zambia=4;mali=4;ivory coast|cote divoire=4;niger=4;chad=4;malawi=4;sierra leone=4;liberia=4;mauritius=4;south sudan=4;gabon=5;eritrea=5;djibouti=5;burkina faso=5;benin=5;togo=5;lesotho=5;eswatini|swaziland=5;cape verde|cabo verde=5;comoros=5;seychelles=5;burundi=5;mauritania=5;guinea=5;gambia=5;equatorial guinea=5;sao tome and principe=5;central african republic=5;guinea bissau=5`)
 ]}];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/^the\s+/,'').replace(/[^a-z0-9]/g,'');
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/^the\s+/,'').replace(/[^\p{L}\p{N}\p{M}]/gu,'');
 const lev=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1),(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])?d[i-2][j-2]+1:9):j}return d[a.length][b.length]};
 const alts=w=>String(w).split('|').map(norm).filter(Boolean);
 const shown=w=>String(w).split('|')[0].trim();
@@ -187,9 +191,9 @@ function match(round,raw){
 }
 
 const krill=c=>`<g fill="${c}"><rect x="-6" y="-2" width="9" height="4"/><rect x="3" y="-3" width="3" height="5"/><rect x="-9" y="-1" width="3" height="2"/><rect x="6" y="-5" width="1" height="3"/><rect x="-3" y="2" width="1" height="2"/><rect x="0" y="2" width="1" height="2"/></g>`;
-const fishG=c=>`<g fill="${c}"><rect x="-5" y="-3" width="9" height="6"/><rect x="-8" y="-2" width="3" height="4"/><rect x="4" y="-2" width="2" height="4"/><rect x="-11" y="-4" width="3" height="3"/><rect x="-11" y="1" width="3" height="3"/><rect x="1" y="-1" width="2" height="2" fill="#060b16"/></g>`;
-const pearlG=`<g><circle r="8" fill="#ffe6f0"/><circle r="12" fill="none" stroke="#ff5a7a" stroke-width="1.5" opacity=".7"/><rect x="-4" y="-5" width="3" height="3" fill="#fff"/></g>`;
-const xG=`<g stroke="#ff5a7a" stroke-width="2.5"><path d="M-5 -5 L5 5 M5 -5 L-5 5"/></g>`;
+const fishG=c=>`<g fill="${c}"><rect x="-5" y="-3" width="9" height="6"/><rect x="-8" y="-2" width="3" height="4"/><rect x="4" y="-2" width="2" height="4"/><rect x="-11" y="-4" width="3" height="3"/><rect x="-11" y="1" width="3" height="3"/><rect x="1" y="-1" width="2" height="2" fill="#2a1810"/></g>`;
+const pearlG=`<g><circle r="8" fill="#fff4d6"/><circle r="12" fill="none" stroke="#ff4d6d" stroke-width="1.5" opacity=".7"/><rect x="-4" y="-5" width="3" height="3" fill="#fff"/></g>`;
+const xG=`<g stroke="#ff4d6d" stroke-width="2.5"><path d="M-5 -5 L5 5 M5 -5 L-5 5"/></g>`;
 const iconFor=r=>!r?xG:r===5?pearlG:r===1?krill(TIERS[0][1]):fishG(TIERS[r-1][1]);
 
 let drawn=0;
@@ -197,10 +201,10 @@ function drawLog(){
   const svg=$('log'),W=svg.clientWidth||560,H=260,t=18,b=H-24,l=34,r=W-8;
   const s=state(),n=cur.rounds.length,step=(r-l)/n,y=p=>t+(b-t)*p/150;
   let o='';
-  for(const p of [0,30,60,100,150])o+=`<line x1="${l}" x2="${r}" y1="${y(p)}" y2="${y(p)}" stroke="#1c2a42" stroke-dasharray="3 4"/><text x="0" y="${y(p)+3}">${p?'-'+p:'0m'}</text>`;
+  for(const p of [0,30,60,100,150])o+=`<line x1="${l}" x2="${r}" y1="${y(p)}" y2="${y(p)}" stroke="#5a3a26" stroke-dasharray="3 4"/><text x="0" y="${y(p)+3}">${p?'-'+p:'0m'}</text>`;
   for(let i=0;i<n;i++)o+=`<text x="${l+step*(i+.5)-3}" y="${H-4}">${i+1}</text>`;
   s.picks.forEach((p,i)=>{
-    const x=l+step*(i+.5),rr=p?p.r:0,pt=PTS[rr],yy=y(rr?pt:12),col=rr?TIERS[rr-1][1]:'#ff5a7a';
+    const x=l+step*(i+.5),rr=p?p.r:0,pt=PTS[rr],yy=y(rr?pt:12),col=rr?TIERS[rr-1][1]:'#ff4d6d';
     o+=`<g class="${i>=drawn?'dropin':''}"><line x1="${x}" x2="${x}" y1="${t}" y2="${yy}" stroke="${col}" stroke-opacity=".5"/><g transform="translate(${x} ${yy})" style="filter:drop-shadow(0 0 4px ${col})"><g transform="scale(1.7)">${iconFor(rr)}</g></g>`+
       (step>46&&p?`<text class="nm" x="${x}" y="${Math.min(b-2,yy+26)}" text-anchor="middle">${esc(p.w.slice(0,Math.floor(step/8)))}</text>`:'')+`</g>`;
   });
@@ -288,9 +292,9 @@ function drawCurve(){
   for(let i=0;i<=60;i++){const v=mx*i/60;pts.push([xs(v),vals.reduce((t,u)=>t+Math.exp(-(((v-u)/bw)**2)/2),0)])}
   const top=Math.max(...pts.map(p=>p[1])),yy=h=>H-22-(H-34)*h/top;
   const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+yy(p[1]).toFixed(1)).join(' ');
-  let o=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd6ee" stop-opacity=".35"/><stop offset="1" stop-color="#6fd6ee" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W-8} ${H-22} L8 ${H-22}Z" fill="url(#cg)"/><path d="${d}" fill="none" stroke="#6fd6ee" stroke-width="2"/><line x1="8" x2="${W-8}" y1="${H-22}" y2="${H-22}" stroke="#1c2a42"/>`;
+  let o=`<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c27a" stop-opacity=".35"/><stop offset="1" stop-color="#f0c27a" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W-8} ${H-22} L8 ${H-22}Z" fill="url(#cg)"/><path d="${d}" fill="none" stroke="#f0c27a" stroke-width="2"/><line x1="8" x2="${W-8}" y1="${H-22}" y2="${H-22}" stroke="#5a3a26"/>`;
   for(let i=0;i<=5;i++){const v=Math.round(mx*i/5/10)*10;o+=`<text x="${xs(v)}" y="${H-6}" text-anchor="middle">${v}</text>`}
-  if(done){const v=total(s),x=xs(v);let h=0;for(const p of pts)if(Math.abs(p[0]-x)<(W/60))h=Math.max(h,p[1]);o+=`<line x1="${x}" x2="${x}" y1="${yy(h)}" y2="${H-22}" stroke="#ff5a7a" stroke-width="2"/><circle cx="${x}" cy="${yy(h)}" r="4" fill="#ff5a7a"/><text x="${x}" y="${H-6}" text-anchor="middle" style="fill:#ff5a7a">YOU</text>`;
+  if(done){const v=total(s),x=xs(v);let h=0;for(const p of pts)if(Math.abs(p[0]-x)<(W/60))h=Math.max(h,p[1]);o+=`<line x1="${x}" x2="${x}" y1="${yy(h)}" y2="${H-22}" stroke="#ff4d6d" stroke-width="2"/><circle cx="${x}" cy="${yy(h)}" r="4" fill="#ff4d6d"/><text x="${x}" y="${H-6}" text-anchor="middle" style="fill:#ff4d6d">YOU</text>`;
     const others=rows.filter(x=>x.id!==me),beat=others.filter(x=>(+x.pts||0)<v).length;
     $('better').textContent=others.length?`Deeper than ${beat} of ${others.length} crew`:'';}
   else $('better').textContent='Finish the dive to see where you land';

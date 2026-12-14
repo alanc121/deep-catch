@@ -1,4 +1,4 @@
-# Deep catch
+# Litho catch
 
 A word game for friends. A dive is a set of rounds, each with a prompt like "Name a fruit". Give one answer per round: the rarer it is, the more points (10, 30, 60, 100, 150). Your total puts you in a band, from Plankton (0–150) to Trench dweller (450+).
 
